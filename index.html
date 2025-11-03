@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco-Friendly Backpack</title>
+  <style>
+    /* ------------------------------
+   Base Styles
+-------------------------------*/
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f5f5f0;
+      color: #222;
+      scroll-behavior: smooth;
+    }
+
+    /* ------------------------------
+   Navigation Bar
+-------------------------------*/
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2e7d32;
+      /* dark green */
+      padding: 15px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: transform 0.3s;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #c8e6c9;
+      transform: scale(1.1);
+    }
+
+    #heading {
+      color: #2e7d32;
+    }
+
+    /* ------------------------------
+   Hero Section
+-------------------------------*/
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #81c784, #a5d6a7);
+      color: #1b5e20;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      transition: color 0.3s;
+    }
+
+    .hero h1:hover {
+      color: #33691e;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .hero button {
+      background-color: #1b5e20;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .hero button:hover {
+      background-color: #33691e;
+      transform: scale(1.05);
+    }
+
+    /* ------------------------------
+   About Section
+-------------------------------*/
+    #about {
+      padding: 60px 20px;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    #about h2 {
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+
+    #about p {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ------------------------------
+   Product Gallery
+-------------------------------*/
+    #gallery {
+      background-color: #f9f9f6;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #gallery h2 {
+      color: #2e7d32;
+      margin-bottom: 30px;
+    }
+
+    .gallery-images {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+
+    }
+
+    .gallery-images img {
+      width: 300px;
+      height: 370px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .gallery-images img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ------------------------------
+   Why Eco-Friendly
+-------------------------------*/
+    #why {
+      background-color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #why h2 {
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+
+    #why p {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ------------------------------
+   Contact / Subscribe
+-------------------------------*/
+/* ------------------------------
+   Contact Section with Icons
+-------------------------------*/
+.contact-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+/* FORM */
+.contact-form {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: fadeIn 1.2s ease;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-group i {
+  position: absolute;
+  left: 15px;
+  color: #2e7d32;
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.input-group:hover i {
+  transform: scale(1.2);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px 12px 40px; /* space for icon */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  resize: none;
+}
+
+.contact-form input:hover,
+.contact-form textarea:hover {
+  border-color: #43a047;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #2e7d32;
+  box-shadow: 0 0 8px rgba(46, 125, 50, 0.2);
+  outline: none;
+}
+
+.contact-form button {
+  background-color: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #1b5e20;
+  transform: scale(1.05);
+}
+
+/* CONTACT INFO */
+.contact-info {
+  text-align: left;
+  flex: 1;
+  min-width: 250px;
+  max-width: 350px;
+  animation: fadeIn 1.5s ease;
+}
+
+.contact-info h3 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.contact-info p {
+  margin-bottom: 10px;
+  color: #444;
+  line-height: 1.6;
+}
+
+.contact-info a {
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+  color: #66bb6a;
+}
+
+/* SOCIAL LINKS */
+.social-links {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.social-links a {
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: translateX(5px);
+  color: #43a047;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-form,
+  .contact-info {
+    max-width: 100%;
+  }
+
+  .contact-info {
+    text-align: center;
+  }
+}
+
+    /* ------------------------------
+   Footer
+-------------------------------*/
+    footer {
+      text-align: center;
+      background-color: #2e7d32;
+      color: #fff;
+      padding: 15px;
+    }
+
+    /* ------------------------------
+   Responsive Styles
+-------------------------------*/
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        padding: 15px 20px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .gallery-images img {
+        width: 90%;
+        height: auto;
+      }
+
+      #contact input[type="email"] {
+        width: 80%;
+        margin-bottom: 10px;
+      }
+
+      #contact button {
+        width: 80%;
+      }
+    }
+    /*for navigation bar horizontal*/
+    @media (max-width: 768px) {
+  nav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    gap: 15px;
+    margin-top: 0;
+    flex-wrap: wrap; /* helps keep links from overflowing */
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+}
+
+    #contact{color: #2e7d32;}
+    #contact2{color: #222;}
+    @media (max-width: 768px) {
+  .gallery-images {
+    flex-wrap: nowrap; /* keep images in one row */
+    overflow-x: auto; /* allow horizontal scrolling */
+    justify-content: flex-start;
+  }
+
+  .gallery-images img {
+    width: 250px;
+    height: 320px;
+    flex: 0 0 auto; /* prevents shrinking */
+    margin-right: 15px;
+    border-radius: 10px;
+  }
+}
+.gallery-images {
+  scroll-behavior: smooth;
+}
+/*images smooth */
+/* Scroll container */
+.gallery-scroll {
+  overflow-x: auto;          /* horizontal scrolling */
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  padding-bottom: 10px;      /* small padding so scrollbar doesn’t cover image */
+}
+
+/* Gallery images in a row */
+.gallery-images {
+  display: flex;
+  gap: 15px;
+  flex-wrap: nowrap;         /* no wrapping, keep images in one row */
+}
+
+/* Images */
+.gallery-images img {
+  flex: 0 0 auto;            /* prevent shrinking */
+  width: 250px;              /* adjust size for mobile */
+  height: 320px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-images img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Optional: hide scrollbar (for modern look) */
+.gallery-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">EcoBag</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#why">Why Eco?</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Carry Style. Save the Planet.</h1>
+    <p>Discover our eco-friendly backpacks crafted from recycled materials — stylish, durable, and sustainable.</p>
+    <button>Shop Sustainable</button>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>EcoBag was founded with a mission to reduce plastic waste while promoting conscious fashion. Each of our
+      backpacks is made from recycled plastic bottles — blending sustainability with modern design.</p>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <h1 id="heading">Our Collection</h1>
+    <h4 id="heading">Eco Backpack</h4>
+    <div class="gallery-scroll">
+    <div class="gallery-images">
+      <img src="eco backpack.jpg" alt="Eco Backpack">
+      <img src="eco backpack1.jpg" alt="Eco Backpack">
+      <img src="eco backpack2.jpg" alt="Eco Backpack">
+    </div>
+    </div>
+  </section>
+  <section id="gallery">
+    <h4 id="heading">Eco friendly Bags</h4>
+        <div class="gallery-scroll">
+
+    <div class="gallery-images">
+      <img src="eco bags.jpg" alt="Eco Friendly Bag">
+      <img src="eco bags2.jpg" alt="Eco Friendly Bag">
+      <img src="eco bags3.jpg" alt="Eco griendly Bag">
+    </div>
+    </div>
+  </section>
+  <section id="gallery">
+    <h4 id="heading">Travel Backpack</h4>
+        <div class="gallery-scroll">
+
+    <div class="gallery-images">
+      <img src="travel1.jpg" alt="Travel Backpack">
+      <img src="travel2.jpg" alt="Travel Backpack">
+      <img src="travel3.jpg" alt="Travel Backpack">
+    </div>
+    </div>
+  </section>
+
+  <!-- Why Eco-Friendly Section -->
+  <section id="why">
+    <h2>Why Eco-Friendly?</h2>
+    <p>Every year, millions of plastic bottles end up in landfills. By reusing these materials, we create durable
+      backpacks that make a difference — reducing pollution and encouraging sustainable living.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <!-- Load Font Awesome for icons -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p id="contact2">We’d love to hear from you! Whether you have questions, feedback, or wholesale inquiries — get in touch below.</p>
+
+  <div class="contact-wrapper">
+    <!-- Contact Form -->
+    <form action="#" method="post" class="contact-form">
+      <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" name="name" placeholder="Your Name" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" name="email" placeholder="Your Email" required />
+      </div>
+
+      <div class="input-group textarea-group">
+        <i class="fa-solid fa-leaf"></i>
+        <textarea name="message" rows="5" placeholder="Your Message..." required></textarea>
+      </div>
+
+      <button type="submit">
+        <i class="fa-solid fa-paper-plane"></i> Send Message
+      </button>
+    </form>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <h3><i class="fa-solid fa-seedling"></i> Get in Touch</h3>
+      <p>Have questions about our eco-friendly products? We’re happy to help!</p>
+      <p><i class="fa-solid fa-phone"></i> +91 9056889047</p>
+      <p>
+        <i class="fa-solid fa-envelope"></i>
+        <a href="mailto:jashancheema864@gmail.com">jashancheema864@gmail.com</a>
+      </p>
+      <p><i class="fa-solid fa-location-dot"></i> 123 Green Street, Eco City, Earth</p>
+
+      <div class="social-links">
+        <a href="https://www.facebook.com/Jashan Cheema/"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+        <a href="https://www.instagram.com/jashancheema_26?igsh=enNrbzFtYXkzb3pz&utm_source=qr""><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="https://x.com/JASHANC98619308."><i class="fa-brands fa-twitter"></i> Twitter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 EcoBag. All rights reserved. 🌱</p>
+</footer>
